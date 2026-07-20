@@ -1,61 +1,104 @@
-# Roadmap
+# 路线图
 
-## Project Goal
+KnowFlow Agent 的目标是做一个面向企业智能客服和售后支持场景的 AI 项目，用来展示后端工程能力、AI 服务设计能力、RAG 实践、Agent 工具调用、文档能力和部署能力。
 
-Build a practical enterprise AI customer-service platform that demonstrates backend engineering, AI service design, RAG, Agent workflows, documentation, and deployability.
+## 第一阶段：项目基础
 
-## Day 1: Project Skeleton and Open-Source Docs
+### Day 1：项目骨架和开源文档
 
-- Create top-level project structure
-- Add README, `.gitignore`, and `.env.example`
-- Add architecture, API, roadmap, and development log documents
-- Keep implementation code minimal
+- 创建项目目录结构。
+- 编写 README、路线图、架构说明、API 文档和开发日志。
+- 初始化 Git 仓库并推送到 GitHub。
 
-## Day 2: Spring Boot Backend Skeleton
+### Day 2：Spring Boot 后端骨架
 
-- Create Spring Boot project
-- Add basic modules for user, knowledge base, document, ticket, and QA records
-- Add common response wrapper and exception handling
-- Add MySQL and Redis configuration placeholders
+- 创建 Spring Boot 工程。
+- 实现统一响应格式 `ApiResponse`。
+- 实现业务异常和全局异常处理。
+- 实现后端健康检查接口 `GET /api/health`。
 
-## Day 3: FastAPI AI Service Skeleton
+### Day 3：FastAPI AI 服务骨架
 
-- Create FastAPI project
-- Add health check and service config
-- Add prompt, LLM, embedding, RAG, and agent module structure
-- Add local mock response for integration testing
+- 创建 FastAPI 工程。
+- 实现 AI 服务健康检查接口 `GET /health`。
+- 准备 LLM、Prompt、RAG、Agent 模块目录。
 
-## Day 4: Database Design
+### Day 4：数据库设计
 
-- Design core tables for users, roles, knowledge bases, documents, chunks, tickets, and QA records
-- Add migration scripts
-- Add seed data for demos
+- 设计用户、角色、知识库、文档、文档分块、问答记录、工单、AI 任务日志等核心表。
+- 编写 MySQL 建表脚本和种子数据脚本。
+- 编写数据库设计文档。
 
-## Day 5: Document Ingestion MVP
+### Day 5：Spring Boot 接入 MySQL 基础配置
 
-- Upload document metadata from backend
-- Parse text in AI service
-- Split documents into chunks
-- Store chunk metadata and embedding status
+- 添加 JDBC 和 MySQL 驱动。
+- 添加 MySQL 配置项和启用开关。
+- 实现数据库健康检查接口 `GET /api/db/health`。
+- 保持默认不开启 MySQL，方便本地先跑通基础接口。
 
-## Day 6: RAG Q&A MVP
+### Day 6：知识库模块基础接口
 
-- Implement retrieval flow
-- Generate answers with references
-- Store Q&A records
-- Add basic prompt templates
+- 实现知识库列表、创建、详情、修改、删除接口。
+- 建立 Controller、Service、Repository、DTO、Domain 分层。
+- 当前先使用内存仓库保存数据，后续替换为 MySQL 持久化。
+- 补充知识库接口测试和 API 文档。
 
-## Day 7: Ticket Agent MVP
+## 第二阶段：业务数据落库
 
-- Classify ticket intent and urgency
-- Summarize customer issue
-- Suggest reply based on retrieved knowledge
-- Produce structured output for backend storage
+### Day 7：知识库模块接入 MySQL
 
-## Later Milestones
+- 将内存仓库替换为 MySQL 数据访问。
+- 完成知识库表的增删改查。
+- 增加数据校验和重复名称判断。
 
-- Vue 3 frontend
-- Authentication and permissions
-- Docker Compose deployment
-- Observability and evaluation
-- Demo video and portfolio write-up
+### Day 8：文档模块基础接口
+
+- 实现文档元数据新增、查询、删除。
+- 建立文档和知识库的关系。
+- 为后续文档解析做准备。
+
+### Day 9：文档解析接口联调
+
+- Spring Boot 接收文档信息。
+- FastAPI 解析文档文本。
+- 后端保存文档解析状态。
+
+### Day 10：文档切片和入库
+
+- 实现文档切片。
+- 保存文档分块。
+- 为后续 Embedding 和 RAG 检索做准备。
+
+## 第三阶段：AI 能力
+
+### Day 11：Embedding 基础流程
+
+- 为文档分块生成向量。
+- 记录向量化状态。
+- 准备向量检索能力。
+
+### Day 12：RAG 问答 MVP
+
+- 根据用户问题检索相关文档片段。
+- 组合 Prompt。
+- 调用 LLM 生成回答。
+- 返回引用来源。
+
+### Day 13：问答记录保存
+
+- 保存用户问题、AI 回答、引用来源、耗时等信息。
+- 支持查询历史问答记录。
+
+### Day 14：智能工单 Agent MVP
+
+- 输入客户问题。
+- 判断问题类型、紧急程度和建议处理动作。
+- 生成客服回复建议。
+
+## 第四阶段：展示和部署
+
+- Vue 3 前端页面。
+- 登录和权限控制。
+- Docker Compose 一键启动。
+- 项目演示数据。
+- 简历描述、CSDN 博客和演示视频。

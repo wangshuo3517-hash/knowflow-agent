@@ -37,6 +37,7 @@ coverage/
 # Logs
 logs/
 *.log
+*.pid
 
 # Docker
 deploy/.data/

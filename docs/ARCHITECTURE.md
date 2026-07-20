@@ -1,70 +1,70 @@
-# Architecture
+# 架构设计
 
-KnowFlow Agent uses a split architecture: the Spring Boot backend owns business data and permissions, while the FastAPI AI service owns AI orchestration.
+KnowFlow Agent 采用前后端分离 + AI 服务独立部署的架构。Spring Boot 后端负责业务数据和权限，FastAPI AI 服务负责模型调用和 AI 编排。
 
-## High-Level Components
+## 整体组件
 
 ```text
-Vue 3 Frontend
+Vue 3 前端
       |
       v
-Spring Boot Backend ---- MySQL
+Spring Boot 后端 ---- MySQL
       |                  Redis
       |
       v
-FastAPI AI Service ---- LLM Provider
-      |                 Embedding Model
+FastAPI AI 服务 ---- LLM 服务
+      |               Embedding 模型
       v
-Vector Store
+向量数据库
 ```
 
-## Spring Boot Backend
+## Spring Boot 后端
 
-The backend is responsible for stable business workflows.
+后端负责稳定的业务流程和数据管理。
 
-- User, role, and permission management
-- Knowledge base and document metadata
-- Ticket lifecycle
-- Q&A history and audit records
-- MySQL persistence
-- Redis cache and session support
-- API aggregation for the frontend
+- 用户、角色和权限管理
+- 知识库和文档元数据管理
+- 工单生命周期管理
+- 问答历史和审计记录
+- MySQL 数据持久化
+- Redis 缓存和会话支持
+- 为前端聚合业务 API
 
-## FastAPI AI Service
+## FastAPI AI 服务
 
-The AI service is responsible for model-facing workflows.
+AI 服务负责和模型相关的工作流。
 
-- LLM provider adapters
-- Prompt management
-- Document parsing
-- Chunking and embedding
-- Retrieval-augmented generation
-- Agent tool calling
-- Structured AI outputs for backend workflows
+- LLM 服务适配
+- Prompt 管理
+- 文档解析
+- 文档分块和 Embedding
+- RAG 检索增强生成
+- Agent 工具调用
+- 为后端输出结构化 AI 结果
 
-## Data Flow: Knowledge Q&A
+## 数据流程：知识库问答
 
-1. User asks a question in the frontend.
-2. Backend creates a Q&A request record.
-3. Backend calls the AI service with question and knowledge-base scope.
-4. AI service retrieves relevant chunks from the vector store.
-5. AI service calls the LLM with prompt, question, and context.
-6. Backend stores answer, references, token usage, and status.
-7. Frontend displays the answer and citations.
+1. 用户在前端输入问题。
+2. 后端创建问答请求记录。
+3. 后端把问题和知识库范围传给 AI 服务。
+4. AI 服务从向量数据库检索相关文档分块。
+5. AI 服务把 Prompt、问题和上下文一起发送给 LLM。
+6. 后端保存回答、引用来源、Token 用量和处理状态。
+7. 前端展示回答和引用来源。
 
-## Data Flow: Intelligent Ticket Handling
+## 数据流程：智能工单处理
 
-1. User or support staff creates a ticket.
-2. Backend stores ticket content and metadata.
-3. Backend calls AI service for classification, summary, and suggested reply.
-4. AI service may retrieve related knowledge and call workflow tools.
-5. Backend stores AI suggestions for human review.
-6. Support staff accepts, edits, or rejects the suggestion.
+1. 用户或客服人员创建工单。
+2. 后端保存工单内容和元数据。
+3. 后端调用 AI 服务进行分类、摘要和回复建议生成。
+4. AI 服务可以检索相关知识，也可以调用工作流工具。
+5. 后端保存 AI 建议，等待人工确认。
+6. 客服人员可以采纳、编辑或拒绝 AI 建议。
 
-## Design Principles
+## 设计原则
 
-- Keep business authority in Spring Boot.
-- Keep AI orchestration in FastAPI.
-- Store important AI outputs for traceability.
-- Prefer explicit interfaces between backend and AI service.
-- Build every milestone as a portfolio-readable feature.
+- 业务权威数据放在 Spring Boot 后端。
+- AI 编排逻辑放在 FastAPI 服务。
+- 重要 AI 输出必须保存，方便追踪和复盘。
+- 后端和 AI 服务之间使用清晰的接口。
+- 每个阶段都做成求职展示时能讲清楚的功能。

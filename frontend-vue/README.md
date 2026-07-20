@@ -1,15 +1,15 @@
 # frontend-vue
 
-Vue 3 + Element Plus frontend for KnowFlow Agent.
+`frontend-vue` 是 KnowFlow Agent 的 Vue 3 + Element Plus 前端。
 
-## Planned Responsibilities
+## 计划页面
 
-- Knowledge base management pages
-- Document upload and parsing status pages
-- Intelligent Q&A console
-- Ticket list and ticket detail pages
-- Admin settings and operation records
+- 知识库管理页面
+- 文档上传和解析状态页面
+- 智能问答页面
+- 工单列表和工单详情页面
+- 系统设置和操作记录页面
 
-## Day 1 Status
+## Day 1 状态
 
-Directory placeholder only. Vue project files will be added in a later milestone.
+当前只创建目录和说明文档。Vue 工程文件会在后续里程碑中添加。

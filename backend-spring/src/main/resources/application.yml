@@ -1,0 +1,18 @@
+server:
+  port: ${BACKEND_PORT:8080}
+
+spring:
+  application:
+    name: knowflow-backend
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+knowflow:
+  app:
+    name: KnowFlow Agent
+    env: ${APP_ENV:local}
+  database:
+    enabled: ${MYSQL_ENABLED:false}
+    type: mysql
+    schema: ${MYSQL_DATABASE:knowflow}

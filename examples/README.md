@@ -1,15 +1,15 @@
 # examples
 
-Example assets for KnowFlow Agent.
+`examples` 用于存放 KnowFlow Agent 的示例资料。
 
-## Planned Contents
+## 计划内容
 
-- Sample customer service documents
-- Example ticket records
-- Example API requests
-- Prompt examples
-- Demo screenshots or walkthrough notes
+- 客服知识库示例文档
+- 工单示例数据
+- API 请求示例
+- Prompt 示例
+- 演示截图和讲解材料
 
-## Day 1 Status
+## Day 1 状态
 
-Example files will be added as features are implemented.
+当前只创建目录和说明文档。示例文件会随着功能开发逐步补充。

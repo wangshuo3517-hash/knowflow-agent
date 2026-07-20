@@ -1,14 +1,15 @@
 # deploy
 
-Deployment configuration for KnowFlow Agent.
+`deploy` 用于存放 KnowFlow Agent 的部署配置。
 
-## Planned Contents
+## 计划内容
 
-- Docker Compose for local development
-- MySQL and Redis containers
-- Backend, AI service, and frontend service definitions
-- Environment templates and volume configuration
+- 本地开发使用的 Docker Compose
+- MySQL 和 Redis 容器配置
+- 后端、AI 服务和前端的服务配置
+- 环境变量模板
+- 数据卷和网络配置
 
-## Day 1 Status
+## Day 1 状态
 
-Deployment files will be added after the backend and AI service skeletons are ready.
+当前只创建目录和说明文档。部署文件会在后端和 AI 服务骨架完成后添加。
